@@ -86,25 +86,18 @@ cd md2html
 python -m venv venv
 source venv/bin/activate  # on Windows: venv\Scripts\activate
 
-# Install runtime dependencies only
-pip install -r requirements.txt
-
-# Or install in editable mode with dev dependencies (for contributing)
+# Install the CLI and test dependencies in editable mode
 pip install -e ".[dev]"
 
 # Run tests
 pytest
 
 # Run the CLI
-md2html examples/demo.md
+md2html examples/demo.md -o demo-output.html
 ```
 
-> **`-r requirements.txt` vs `-e ".[dev]"`**:
->
-> - `-r requirements.txt` — standard install, runtime dependencies only, for **everyday use**.
-> - `-e ".[dev]"` — editable install, code changes take effect immediately
->   (no reinstall needed), plus testing tools (`pytest`, `pytest-cov`), for
->   **development / contributing**.
+The editable install picks up source changes without reinstalling.
+If you only need the CLI, use `pip install .` instead.
 
 ---
 

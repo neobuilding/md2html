@@ -35,14 +35,16 @@
 
 ### Installation
 
+From the repository root, install the package in your active environment:
+
 ```bash
-pip install -r requirements.txt
-# or for editable development install
-pip install -e ".[dev]"
+pip install .
 ```
 
-> - `-r requirements.txt`: standard install, runtime dependencies only. Use this for everyday use.
-> - `-e ".[dev]"`: editable install + testing tools. Code changes take effect immediately — for development / contributing.
+This installs the `md2html` command and its runtime dependencies.
+`pip install -r requirements.txt` installs only the dependencies, not the command.
+For development, use `pip install -e ".[dev]"` instead to install the package
+in editable mode with the testing tools.
 
 ### Standalone Executable (.exe)
 
@@ -179,7 +181,7 @@ md2html supports multiple invocation styles:
 
 | Method              | Command                      | Notes                                                         |
 | ------------------- | ---------------------------- | ------------------------------------------------------------- |
-| **CLI entry point** | `md2html input.md`           | Requires `pip install -e .`; available globally after install |
+| **CLI entry point** | `md2html input.md`           | Available in the environment where you installed the package |
 | **Package module**  | `python -m md2html input.md` | No install needed; works from project root                    |
 | **Single script**   | `python md2html.py input.md` | Standalone, no package structure                              |
 | **Windows wrapper** | `md2html.bat input.md`       | Auto-activates venv; good for Windows users                   |
